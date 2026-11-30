@@ -21,7 +21,11 @@ Versiones pedidas: logo completo (PRAXIS con el descriptor) y solo la X.
 - Color: solo negro, blanco y grises.
 - Primeros mockups: fachada y recepción; redes sociales y web.
 
-**Pendiente:** que el cliente apruebe la versión 1.1.
+**Logo v1.1 aprobado** por el cliente.
+
+**Etapa 2 · parte 1 entregada** (`02_Etapa_2_Identidad_Visual/sistema_parte_1/`): área de seguridad (1 H), tamaños mínimos, usos incorrectos, paleta monocromática con HEX, RGB y CMYK (Pantone por validar con guía física), tipografía Lexend Exa, Lexend e IBM Plex Mono, y mockups de fachada, recepción y señalización, redes sociales y web.
+
+**Siguiente:** parte 2 del sistema (sistema gráfico, fotografía, identidad verbal, arquitectura de áreas), demás aplicaciones y Etapa 3 (manual final).
 
 ## Estructura de la carpeta
 
@@ -40,6 +44,7 @@ PRAXIS_MANUAL_DE_MARCA/
 │   │   └── PRAXIS_Etapa1_Direccion_Creativa.html Versión editable del documento
 │   └── simbolos/                                 Las tres rutas en SVG y PNG transparente
 ├── 02_Etapa_2_Identidad_Visual/
+│   ├── sistema_parte_1/                          Reglas del logo, color, tipografía y mockups (PDF de 11 páginas, PNG)
 │   ├── logotipo_v1/                              LOGOTIPO VIGENTE (vector de la imagen elegida)
 │   │   ├── PRAXIS_Logotipo_v1.pdf                 Presentación (A4, 3 páginas)
 │   │   ├── svg/                                   Archivos maestros, positivo y negativo
@@ -127,6 +132,7 @@ node etapa1/build.js
 node etapa2/build_logo.js
 node etapa2/build_logo_D.js
 node etapa2/build_logo_v1.js
+node etapa2/build_sistema.js
 ```
 
 Cada comando vuelve a producir el HTML editable, el PDF y los archivos SVG y PNG de su etapa.
