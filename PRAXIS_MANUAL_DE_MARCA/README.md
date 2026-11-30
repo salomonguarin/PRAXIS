@@ -10,11 +10,11 @@
 | 2. Identidad visual | Logotipo, tipografía, color, sistema gráfico, identidad verbal, arquitectura y aplicaciones | En curso. Logotipo en espera de aprobación |
 | 3. Manual final | Manual completo en PDF, archivos maestros y recursos de identidad | No iniciada |
 
-**Decisiones registradas:** se aprobó la ruta 02 · Refracción con dos cambios pedidos por el cliente: reemplazar la tipografía del logotipo y usar el símbolo como la X dentro de la palabra PRAXIS. El cliente aportó una imagen de referencia (`00_Documentos_base/referencias/`).
+**Decisión vigente (logotipo v1):** el cliente eligió como logotipo la imagen de referencia tal como está (`00_Documentos_base/referencias/`), con su propia X y su línea a 45°. Se redibujó en vectores en `02_Etapa_2_Identidad_Visual/logotipo_v1/`. Las opciones A, B, C y D y el símbolo Refracción quedan como registro del proceso; no se usan.
 
-**Opción D (v0.3):** el cliente reiteró la referencia como "el logo que me gustó". Se construyó la opción D con las proporciones de esa imagen (letras anchas, espaciado de 1 H, A en punta, línea que atraviesa la X y el descriptor), manteniendo el símbolo aprobado como X y sin efectos de brillo.
+Versiones pedidas: logo completo (PRAXIS con el descriptor) y solo la X.
 
-**Pendiente:** elegir entre la opción D y las opciones A, B o C, y aprobar las tipografías de apoyo y las versiones. Hasta entonces, los archivos de `logotipo_propuesta/` son una propuesta y no deben usarse como identidad oficial.
+**Pendiente:** que el cliente confirme la versión vectorial y responda las preguntas abiertas (acabado, color, aplicaciones prioritarias).
 
 ## Estructura de la carpeta
 
@@ -33,6 +33,11 @@ PRAXIS_MANUAL_DE_MARCA/
 │   │   └── PRAXIS_Etapa1_Direccion_Creativa.html Versión editable del documento
 │   └── simbolos/                                 Las tres rutas en SVG y PNG transparente
 ├── 02_Etapa_2_Identidad_Visual/
+│   ├── logotipo_v1/                              LOGOTIPO VIGENTE (vector de la imagen elegida)
+│   │   ├── PRAXIS_Logotipo_v1.pdf                 Presentación (A4, 3 páginas)
+│   │   ├── svg/                                   Archivos maestros, positivo y negativo
+│   │   ├── png/                                   PNG transparentes
+│   │   └── png_con_brillo/                        Versión con brillo, solo para pantallas
 │   ├── PRAXIS_Etapa2_Logotipo_para_aprobacion.pdf Propuesta de logotipo v0.2: opciones A, B y C (A4, 9 páginas)
 │   ├── PRAXIS_Etapa2_Logotipo_opcion_D.pdf        Opción D v0.3: versión según la referencia (A4, 4 páginas)
 │   ├── PRAXIS_Etapa2_vista_*.png                 Vistas rápidas
@@ -59,7 +64,19 @@ PRAXIS_MANUAL_DE_MARCA/
 Cada símbolo se entrega en cuatro archivos: `_positivo.svg`, `_negativo.svg`, `_positivo.png` y `_negativo.png`.
 Los PNG miden 2000 × 2000 px y tienen fondo transparente. La versión negativa es blanca: sobre un visor de fondo blanco no se ve.
 
-## Logotipo propuesto (Etapa 2)
+## Logotipo vigente (v1)
+
+| Archivo | Uso |
+| --- | --- |
+| `PRAXIS_logo_*` | Logo completo: PRAXIS, descriptor y línea. Versión principal |
+| `PRAXIS_X_*` | Solo la X con su línea: perfil de redes, favicono, sellos |
+| `PRAXIS_sin_descriptor_*` | PRAXIS con la línea, sin descriptor, para espacios pequeños |
+| `PRAXIS_palabra_sin_linea_*`, `PRAXIS_X_sin_linea_*` | Variantes sin la línea, para bordado o tamaños muy pequeños |
+| `png_con_brillo/*` | Relieve y brillo como en la imagen original. Solo pantallas, video y presentaciones; nunca impreso |
+
+Geometría en `_fuente/etapa2/referencia.js`: medidas tomadas de la imagen (altura de mayúsculas H = 57 px) y llevadas a unidades. El descriptor usa Lexend Exa Medium, de licencia abierta, porque la fuente de la imagen no se puede identificar.
+
+## Historial: propuestas anteriores (Etapa 2)
 
 - **Wordmark dibujado a medida.** No depende de ninguna fuente: las letras se construyen con barras, semicírculos y diagonales (`_fuente/etapa2/wordmark.js`) y se unen con operaciones booleanas en contornos limpios.
 - **La X es el símbolo** de la ruta 02, sin cambios, a la altura de mayúsculas.
@@ -102,6 +119,7 @@ npm install playwright
 node etapa1/build.js
 node etapa2/build_logo.js
 node etapa2/build_logo_D.js
+node etapa2/build_logo_v1.js
 ```
 
 Cada comando vuelve a producir el HTML editable, el PDF y los archivos SVG y PNG de su etapa.
