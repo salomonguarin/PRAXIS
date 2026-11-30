@@ -27,8 +27,8 @@ function bowl(W, bh, s, gap) {
 
 // Parametros por defecto; se pueden sobrescribir por opcion.
 function letters(o) {
-  const { s, W = 80, WA = 100, WS = 80, gap = 0 } = o;
-  const bh = (100 + s) / 2; // los cuencos de P, R y S comparten altura
+  const { s, W = 80, WA = 100, WS = 80, gap = 0, bowlH } = o;
+  const bh = bowlH ?? (100 + s) / 2; // los cuencos de P, R y S comparten altura
 
   const P = union([rect(0, 0, s, 100), bowl(W, bh, s, gap)]);
 
@@ -40,12 +40,19 @@ function letters(o) {
   const leg = poly([[xEnd - h - dx, yTop], [xEnd - dx, yTop], [xEnd, 100], [xEnd - h, 100]]);
   const R = union([rect(0, 0, s, 100), bowl(W, bh, s, gap), leg]);
 
-  // A: sin travesano (lambda). Apice plano de ancho igual al trazo horizontal.
+  // A: sin travesano (lambda). Apice plano (por defecto) o en punta con leve sobreimpresion optica.
   const kA = (WA / 2) / 100;
   const hA = s * Math.sqrt(1 + kA * kA);
-  const legL = poly([[0, 100], [hA, 100], [WA / 2 + hA / 2, 0], [WA / 2 - hA / 2, 0]]);
-  const legR = poly([[WA, 100], [WA - hA, 100], [WA / 2 - hA / 2, 0], [WA / 2 + hA / 2, 0]]);
-  const A = union([legL, legR]);
+  let A;
+  if (o.apex === 'point') {
+    const yo = -(o.overshoot ?? 2.5);                 // punta exterior, apenas por encima de H
+    const yi = yo + hA * (100 - yo) / (WA / 2);       // punta interior
+    A = poly([[0, 100], [WA / 2, yo], [WA, 100], [WA - hA, 100], [WA / 2, yi], [hA, 100]]);
+  } else {
+    const legL = poly([[0, 100], [hA, 100], [WA / 2 + hA / 2, 0], [WA / 2 - hA / 2, 0]]);
+    const legR = poly([[WA, 100], [WA - hA, 100], [WA / 2 - hA / 2, 0], [WA / 2 + hA / 2, 0]]);
+    A = union([legL, legR]);
+  }
 
   const I = rect(0, 0, s, 100);
 

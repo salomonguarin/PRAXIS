@@ -13,6 +13,8 @@ const WEIGHTS = {
   A: { key: 'A', name: 'Ligera', s: 8.5, gaps: [50, 44, 40, 42, 50], note: 'La más cercana a la referencia.' },
   B: { key: 'B', name: 'Intermedia', s: 10, gaps: [48, 42, 38, 40, 48], note: 'Punto medio entre ligereza y presencia.' },
   C: { key: 'C', name: 'Trazo', s: TRAZO, gaps: [46, 40, 36, 38, 46], note: 'Las letras tienen el grosor exacto del trazo del símbolo.' },
+  // D: proporciones tomadas de la referencia del cliente (letras anchas, espaciado de ~1 H, A en punta).
+  D: { key: 'D', name: 'Referencia', s: 12, W: 106, WS: 106, WA: 116, apex: 'point', overshoot: 2.5, gaps: [100, 88, 82, 88, 100], note: 'Proporciones de la referencia aportada.' },
 };
 const REC = 'C';
 
@@ -75,4 +77,41 @@ function file(L, { fill = '#111111', title = 'PRAXIS', pad = 0 } = {}) {
 `;
 }
 
-module.exports = { WEIGHTS, REC, TRAZO, wm, wordmarkOnly, stacked, horizontal, symbol, area, inline, file, refrLine, M };
+// --- Version firma (D): wordmark, linea de refraccion afilada y descriptor partido por la linea ---
+const K = 5 / 7, NX = 1 / Math.sqrt(1 + K * K), NY = K / Math.sqrt(1 + K * K);
+function blade(x0, y1, y2, yc = 50, t = 4.4) {
+  const lx = y => x0 + 100 - M - K * y;
+  return `<polygon points="${f(lx(y1))},${f(y1)} ${f(lx(yc) + NX * t)},${f(yc + NY * t)} ${f(lx(y2))},${f(y2)} ${f(lx(yc) - NX * t)},${f(yc - NY * t)}"/>`;
+}
+const DCAP = 22, DTRACK = 0.55, DESC_FONT_D = 'lexend-exa-400.ttf'; // descriptor: mayusculas de 0,22 H; tracking en fraccion de DCAP
+function descParts() {
+  const a = T.textPath(DESC_FONT_D, 'FÁBRICA DE', { cap: DCAP, track: DCAP * DTRACK });
+  const b = T.textPath(DESC_FONT_D, 'APRENDIZAJE', { cap: DCAP, track: DCAP * DTRACK });
+  return { a, b };
+}
+function signature(k = 'D', { line = true } = {}) {
+  const w = wm(k), X0 = w.boxes.X[0], dy = 100 + 88;
+  const { a, b } = descParts();
+  const lx = y => X0 + 100 - M - K * y;
+  let inner = `<path d="${w.d}"/>`, top = 0, bottom = dy + DCAP;
+  if (line) {
+    // la linea cruza el espacio entre DE y APRENDIZAJE, cerca de la A (como en la referencia)
+    const xl = lx(dy + DCAP / 2), g = DCAP * 5;
+    const ax = xl - 0.9 * g - a.w, bx = ax + a.w + g;
+    signature.margins = [ax, w.w - (bx + b.w)];
+    const y1 = -86, y2 = bottom + 70;
+    inner += `<path transform="translate(${f(ax)} ${dy})" d="${a.d}"/><path transform="translate(${f(bx)} ${dy})" d="${b.d}"/>${blade(X0, y1, y2)}`;
+    const xs = [0, w.w, lx(y1), lx(y2)];
+    const minx = Math.min(...xs), maxx = Math.max(...xs);
+    return { w: maxx - minx, h: y2 - y1, inner: `<g transform="translate(${f(-minx)} ${-y1})">${inner}</g>`, wmOffset: [-minx, -y1], wmW: w.w };
+  }
+  // version limpia: descriptor centrado con un espacio normal entre palabras
+  const g = DCAP * 2.2, D = a.w + g + b.w, ax = (w.w - D) / 2;
+  inner += `<path transform="translate(${f(ax)} ${dy})" d="${a.d}"/><path transform="translate(${f(ax + a.w + g)} ${dy})" d="${b.d}"/>`;
+  return { w: w.w, h: bottom, inner };
+}
+
+// D: wordmark solo
+function wordmarkD() { const w = wm('D'); return { w: w.w, h: 100, inner: `<path d="${w.d}"/>` }; }
+
+module.exports = { signature, blade, wordmarkD, DCAP, WEIGHTS, REC, TRAZO, wm, wordmarkOnly, stacked, horizontal, symbol, area, inline, file, refrLine, M };

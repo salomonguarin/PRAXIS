@@ -4,7 +4,8 @@
   "description": "Fuentes de construccion del manual de marca PRAXIS",
   "scripts": {
     "etapa1": "node etapa1/build.js",
-    "etapa2-logo": "node etapa2/build_logo.js"
+    "etapa2-logo": "node etapa2/build_logo.js",
+    "etapa2-logo-D": "node etapa2/build_logo_D.js"
   },
   "dependencies": {
     "opentype.js": "1.3.4",

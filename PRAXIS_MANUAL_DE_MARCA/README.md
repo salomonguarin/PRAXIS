@@ -12,7 +12,9 @@
 
 **Decisiones registradas:** se aprobó la ruta 02 · Refracción con dos cambios pedidos por el cliente: reemplazar la tipografía del logotipo y usar el símbolo como la X dentro de la palabra PRAXIS. El cliente aportó una imagen de referencia (`00_Documentos_base/referencias/`).
 
-**Pendiente:** aprobar el peso del wordmark (opción A, B o C), las tipografías de apoyo y las versiones. Hasta entonces, los archivos de `logotipo_propuesta/` son una propuesta y no deben usarse como identidad oficial.
+**Opción D (v0.3):** el cliente reiteró la referencia como "el logo que me gustó". Se construyó la opción D con las proporciones de esa imagen (letras anchas, espaciado de 1 H, A en punta, línea que atraviesa la X y el descriptor), manteniendo el símbolo aprobado como X y sin efectos de brillo.
+
+**Pendiente:** elegir entre la opción D y las opciones A, B o C, y aprobar las tipografías de apoyo y las versiones. Hasta entonces, los archivos de `logotipo_propuesta/` son una propuesta y no deben usarse como identidad oficial.
 
 ## Estructura de la carpeta
 
@@ -31,13 +33,15 @@ PRAXIS_MANUAL_DE_MARCA/
 │   │   └── PRAXIS_Etapa1_Direccion_Creativa.html Versión editable del documento
 │   └── simbolos/                                 Las tres rutas en SVG y PNG transparente
 ├── 02_Etapa_2_Identidad_Visual/
-│   ├── PRAXIS_Etapa2_Logotipo_para_aprobacion.pdf Propuesta de logotipo (A4, 9 páginas)
+│   ├── PRAXIS_Etapa2_Logotipo_para_aprobacion.pdf Propuesta de logotipo v0.2: opciones A, B y C (A4, 9 páginas)
+│   ├── PRAXIS_Etapa2_Logotipo_opcion_D.pdf        Opción D v0.3: versión según la referencia (A4, 4 páginas)
 │   ├── PRAXIS_Etapa2_vista_*.png                 Vistas rápidas
 │   ├── editable/PRAXIS_Etapa2_Logotipo.html      Versión editable del documento
 │   └── logotipo_propuesta/
 │       ├── svg/                                  Principal, horizontal, wordmark, isotipo e isotipo reducido
 │       ├── png/                                  Lo mismo en PNG transparente
-│       └── alternativas_de_peso/                 Logotipo principal en las opciones A, B y C
+│       ├── alternativas_de_peso/                 Logotipo principal en las opciones A, B y C
+│       └── opcion_D/                             Firma, principal y wordmark de la opción D (SVG y PNG)
 └── _fuente/                                      Archivos para regenerar todo
     ├── etapa1/                                   Geometría, textos y composición de la Etapa 1
     ├── etapa2/                                   Wordmark, composiciones y documento de la Etapa 2
@@ -71,6 +75,16 @@ Los PNG miden 2000 × 2000 px y tienen fondo transparente. La versión negativa 
 | `PRAXIS_isotipo_*` | Avatar, favicono, sellos. Nunca junto al wordmark |
 | `PRAXIS_isotipo_reducido_*` | Isotipo por debajo de 6 mm, sin separación entre piezas |
 
+### Opción D
+
+| Archivo | Uso |
+| --- | --- |
+| `opcion_D/*/PRAXIS_D_firma_*` | Con la línea de refracción. Fachada, portadas, pantallas, eventos y redes. Mínimo preliminar 80 mm |
+| `opcion_D/*/PRAXIS_D_principal_*` | Sin línea, descriptor centrado. Uso general. Mínimo preliminar 55 mm |
+| `opcion_D/*/PRAXIS_D_wordmark_*` | Solo la palabra. Mínimo preliminar 25 mm |
+
+El isotipo es el mismo para todas las opciones (`svg/PRAXIS_isotipo_*`).
+
 ## Cómo usar los archivos
 
 - **Para revisar y decidir:** abrir `PRAXIS_Etapa1_Direccion_Creativa.pdf`.
@@ -87,6 +101,7 @@ npm install
 npm install playwright
 node etapa1/build.js
 node etapa2/build_logo.js
+node etapa2/build_logo_D.js
 ```
 
 Cada comando vuelve a producir el HTML editable, el PDF y los archivos SVG y PNG de su etapa.
