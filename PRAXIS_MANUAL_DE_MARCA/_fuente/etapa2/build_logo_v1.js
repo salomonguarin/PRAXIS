@@ -41,7 +41,7 @@ function glowSvg(L, pad, px) {
 // ---------------- documento ----------------
 const refB64 = fs.readFileSync(path.join(ROOT, '00_Documentos_base', 'referencias', 'referencia_cliente_logo.png')).toString('base64');
 const hd = n => `<div class="hd"><span>PRAXIS — Manual de marca</span><span>Logotipo v1</span><span>0${n} / 03</span></div>`;
-const ft = l => `<div class="ft"><span>${l}</span><span>Para revisión · v1.0</span></div>`;
+const ft = l => `<div class="ft"><span>${l}</span><span>Para revisión · v1.1</span></div>`;
 const li = a => a.map(x => `<li>${x}</li>`).join('');
 
 function pages(glowB64) {
@@ -49,14 +49,14 @@ function pages(glowB64) {
     <div class="cv-logo">${inline(LOGO)}</div>
     <div class="cv-t"><div class="mono">Logotipo · versión vectorial</div><h1>El logo elegido,<br>listo para usar</h1>
     <p>Redibujado en vectores a partir de la imagen que usted eligió: mismas proporciones, misma X y la misma línea. Archivos editables en SVG y PNG.</p></div>${ft('Portada')}</section>`;
-  const rows = [['Altura de mayúsculas', 'H (unidad de medida)'], ['Grosor de las letras', '0,13 H'], ['Ancho de la palabra', '10,6 H'], ['Espacio entre letras', 'aprox. 1 H'], ['Línea', '45°, afilada en los extremos; sobresale 1,3 H arriba'], ['Descriptor', 'Lexend Exa Medium, mayúsculas de 0,235 H']];
+  const rows = [['Altura de mayúsculas', 'H (unidad de medida)'], ['Grosor de las letras', '0,16 H (en la imagen: 0,13 H)'], ['Ancho de la palabra', '10,6 H'], ['Espacio entre letras', 'aprox. 1 H'], ['Línea', '45°; nace del brazo de la X y se afila hasta la punta'], ['Descriptor', 'Lexend Exa Medium, mayúsculas de 0,235 H']];
   const p2 = `<section class="page">${hd(2)}<div class="body">
     <div class="mono k">De la imagen al vector</div><h2>Mismo logo,<br>ahora editable</h2>
     <div class="cmp"><div><div class="im"><img src="data:image/png;base64,${refB64}"></div><span class="mono dim">Imagen elegida</span></div>
       <div><div class="im v">${inline(LOGO, 'width:88%')}</div><span class="mono dim">Vector plano · archivo maestro</span></div></div>
     <div class="two">
       <div><div class="mono">Medidas tomadas de la imagen</div><table class="mx">${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
-      <div><div class="mono">Qué se ajustó</div><ul class="list">${li(['Brillo y relieve: salen del archivo maestro y pasan a una versión aparte, solo para pantallas.', 'Trazos rectos, grosor uniforme y ángulos exactos, para que el logo se pueda imprimir, bordar o grabar.', 'Descriptor con Lexend Exa, una fuente de licencia abierta. La fuente de la imagen no se puede identificar ni licenciar.', 'La X de la imagen reemplaza al símbolo Refracción de la Etapa 1.'])}</ul></div>
+      <div><div class="mono">Qué se ajustó</div><ul class="list">${li(['Ajustes pedidos: letras más gruesas y línea que nace del mismo brazo de la X, sin separación.', 'Brillo y relieve: salen del archivo maestro y pasan a una versión aparte, solo para pantallas.', 'Trazos rectos, grosor uniforme y ángulos exactos, para que el logo se pueda imprimir, bordar o grabar.', 'Descriptor con Lexend Exa, una fuente de licencia abierta. La fuente de la imagen no se puede identificar ni licenciar.', 'La X de la imagen reemplaza al símbolo Refracción de la Etapa 1.'])}</ul></div>
     </div>
     <div class="note"><div class="mono">Antes de registrar</div><p>La imagen fue generada con una herramienta de IA. El vector es un dibujo nuevo, pero conviene que un abogado de propiedad industrial confirme su registrabilidad ante la Superintendencia de Industria y Comercio (clases 41 y 35 de Niza).</p></div>
   </div>${ft('De la imagen al vector')}</section>`;

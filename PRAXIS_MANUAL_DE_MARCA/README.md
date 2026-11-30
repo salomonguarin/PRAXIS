@@ -14,7 +14,14 @@
 
 Versiones pedidas: logo completo (PRAXIS con el descriptor) y solo la X.
 
-**Pendiente:** que el cliente confirme la versión vectorial y responda las preguntas abiertas (acabado, color, aplicaciones prioritarias).
+**Ajustes v1.1 pedidos por el cliente:** letras más gruesas (0,16 H; la imagen mide 0,13 H) y línea que nace del mismo brazo de la X, sin separación. La P conserva el corte diagonal. El descriptor no cambia.
+
+**Decisiones del cliente para el sistema:**
+- Acabado: el logo oficial es plano (impresión, bordado, grabado). El brillo se usa solo en pantallas, video y presentaciones.
+- Color: solo negro, blanco y grises.
+- Primeros mockups: fachada y recepción; redes sociales y web.
+
+**Pendiente:** que el cliente apruebe la versión 1.1.
 
 ## Estructura de la carpeta
 
