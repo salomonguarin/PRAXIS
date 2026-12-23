@@ -1,23 +1,62 @@
-# PRAXIS — página de inicio con recorrido 3D
+# PRAXIS web
 
-Portada de una sola pantalla fija y 900vh de scroll. El scroll mueve una cámara por una nave de aprendizaje construida en 3D (three.js r128): vuela por el pasillo bajo dos letreros colgantes, gira a la izquierda hacia un simulador de línea (PRAXIS Operations), se detiene y sube a una vista aérea de las cinco áreas.
+Sitio de una sola página de PRAXIS, Fábrica de Aprendizaje. Abre con el recorrido 3D guiado por scroll y sigue con siete secciones pensadas para que el visitante haga algo, no solo lea.
 
-Sobre el recorrido aparecen, en este orden: titular «Experimentar. Comprender. Mejorar.», frase de muro «Pensar mejor.», tarjeta de vidrio «Mejora continua», tres tarjetas de formatos (Lab, Simulation, Academy) y dos diapositivas finales.
+## Qué tiene
 
-Todo depende de un solo valor de tiempo T (0 a 9,8 s), así que al subir el scroll todo se reproduce al revés.
+| Sección | Qué hace el visitante |
+|---|---|
+| Recorrido 3D | Hace scroll y la cámara recorre una nave de aprendizaje: pasillo, giro al simulador de línea, tarjetas de formatos y vista aérea de las cinco áreas. Botón "Saltar recorrido" para quien tiene prisa. |
+| 01 Pruébalo | Usa un simulador de línea de producción: tiene tres mejoras y debe encontrar la estación que frena la línea (Teoría de Restricciones). Al terminar ve su resultado contra el máximo posible. |
+| 02 Áreas | Elige una de las cinco áreas y ve su pregunta central, sus temas y un botón que marca esa área en el formulario. |
+| 03 Método | Experimentar, comprender, mejorar, y los ocho principios de aprendizaje. |
+| 04 Formatos | Lab, Simulation y Academy. |
+| 05 Diferencia | Qué no es PRAXIS (capacitación tradicional, consultoría, entretenimiento), qué sí es y para quién. |
+| 06 Contacto | WhatsApp como canal principal y formulario de tres campos como alternativa. |
+| 07 Preguntas | Seis preguntas frecuentes, respondidas solo con lo que dicen los documentos de marca. |
+
+Además: menú para celular, botón flotante de WhatsApp después del recorrido, barra de progreso del recorrido, política de tratamiento de datos en ventana emergente, favicon con la X, datos para buscadores (descripción, Open Graph, schema.org) y modo de movimiento reducido.
+
+Por qué WhatsApp y un formulario corto: ver [investigacion_contacto.md](investigacion_contacto.md).
 
 ## Archivos
 
-- `index.html`: la página completa en un solo archivo, con las fuentes y los logos incrustados. Solo carga three.js desde cdnjs.
-- `src/template.html`: la fuente editable.
-- `build.js`: incrusta las fuentes Lexend, los SVG oficiales del logo y las ilustraciones de las tarjetas, y genera `index.html`.
+- `index.html`: el sitio listo, en un solo archivo (fuentes, logos e ilustraciones incrustados). Solo carga three.js desde cdnjs.
+- `src/template.html`: estructura y estilos.
+- `src/hero.js`: el recorrido 3D (escena, cámara, tiempos de las tarjetas y diapositivas).
+- `src/page.js`: simulador, áreas, formulario, menú, WhatsApp y política de datos.
+- `src/config.json`: datos de contacto y legales. **Es el único archivo que hay que tocar para activar el sitio.**
+- `build.js`: arma `index.html`.
+
+Para regenerar después de cualquier cambio:
 
 ```bash
 node PRAXIS_WEB/build.js
 ```
 
-## Notas
+## Antes de publicar
 
-- Basada en el brief de recorrido cinematográfico de Copperline Gym, adaptada a la identidad de PRAXIS: monocromática, Lexend y Lexend Exa, logo oficial. No usa el video ni las fotos del gimnasio.
-- Si más adelante se produce un video real de PRAXIS (por ejemplo en Higgsfield), puede reemplazar la escena 3D con el decodificador de cuadros descrito en el brief.
-- Las áreas y formatos son la propuesta del documento de arquitectura; los textos se validan antes de publicar el sitio real.
+Llenar `src/config.json` y volver a correr `build.js`:
+
+1. `whatsapp`: número de WhatsApp Business de PRAXIS, con indicativo y solo dígitos. Mientras esté vacío, los botones de WhatsApp muestran un aviso.
+2. `formEndpoint` y `correo`: a dónde llegan las solicitudes del formulario. Si `formEndpoint` queda vacío, el formulario arma el mensaje y lo abre en WhatsApp; si tampoco hay WhatsApp, usa el correo.
+3. `razonSocial`, `nit`, `direccion`, `ciudad`: aparecen en la política de tratamiento de datos. Mientras falten, se ven como "[pendiente]".
+4. `sitio`: la dirección final, para la vista previa al compartir el enlace.
+
+También falta decidir y validar:
+
+- **Política de tratamiento de datos completa.** La ventana del sitio es un resumen basado en la Ley 1581 de 2012 y el Decreto 1074 de 2015. La política completa debe redactarla o revisarla un abogado y publicarse.
+- **Áreas disponibles.** El documento de arquitectura dice que las cinco áreas son una propuesta; antes de lanzar hay que confirmar cuáles se ofrecen desde el inicio.
+- **Pasos de "Qué pasa después"** en contacto (te contactamos, entendemos qué quieres mejorar, coordinamos la visita). Son una propuesta de proceso; ajustarlos al proceso real.
+- **Quién responde el WhatsApp y en cuánto tiempo.**
+- **Fotos reales.** Las tarjetas de formatos usan ilustraciones geométricas hasta que existan fotos de PRAXIS. Si se graba un video real del espacio, puede reemplazar la escena 3D.
+- **Imagen para compartir** (og:image, 1200 x 630) cuando exista el dominio.
+- **Medición:** el sitio envía los eventos `contacto_whatsapp`, `contacto_formulario`, `simulador_completado` y `area_vista` a `dataLayer`. Falta instalar Google Tag Manager o la herramienta elegida.
+
+## Pruebas hechas
+
+Con Chromium automático (Playwright) a 1440 x 900, 768 x 1024 y 390 x 844: sin errores en consola, sin desborde horizontal, simulador, formulario (validación y envío), menú de celular y ventana de política funcionando. No se ha probado en un navegador real con tarjeta gráfica ni en iPhone.
+
+## Origen
+
+La portada adapta la estructura de un brief de recorrido 3D (900vh, tiempos de las tarjetas, diapositivas finales) al estilo de PRAXIS. No usa video, fotos ni textos de ese brief: la escena es una nave de aprendizaje construida en three.js con la paleta y la tipografía de la marca.

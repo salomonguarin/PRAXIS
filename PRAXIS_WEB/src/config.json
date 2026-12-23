@@ -1,0 +1,15 @@
+{
+  "_ayuda": "Datos de contacto y legales de PRAXIS. Llene los campos vacíos y vuelva a correr: node PRAXIS_WEB/build.js",
+  "whatsapp": "",
+  "_whatsapp": "Número con indicativo de país, solo dígitos. Ejemplo de formato: 573001234567",
+  "mensajeWhatsapp": "Hola PRAXIS, quiero agendar una visita.",
+  "correo": "",
+  "formEndpoint": "",
+  "_formEndpoint": "URL del servicio que recibe el formulario (Formspree, Getform, CRM). Si queda vacío, el formulario arma el mensaje y lo abre en WhatsApp.",
+  "razonSocial": "",
+  "nit": "",
+  "direccion": "",
+  "ciudad": "",
+  "sitio": "",
+  "_sitio": "Dirección final del sitio, por ejemplo https://praxis.com.co. Se usa para la vista previa al compartir el enlace."
+}
