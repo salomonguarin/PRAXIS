@@ -148,7 +148,7 @@ Medido con Chromium a 1440 x 900 y 390 x 844.
 
 ---
 
-## 6. Las páginas más parecidas del mundo
+## 5. Las páginas más parecidas del mundo
 
 ### Advertencia sobre las cifras
 
@@ -180,7 +180,7 @@ Elegidas por parecido de concepto (aprendizaje experiencial para empresas, simul
 
 ---
 
-## 7. Lo que no sé y necesito de PRAXIS
+## 6. Lo que no sé y necesito de PRAXIS
 
 - Si el simulador de la web debe parecerse a algo que ya se hace en PRAXIS, como una línea física o un juego en sala.
 - Qué temas son reales hoy en cada área, para no mostrar retos de temas que no se ofrecen.
