@@ -186,3 +186,12 @@ Elegidas por parecido de concepto (aprendizaje experiencial para empresas, simul
 - Qué temas son reales hoy en cada área, para no mostrar retos de temas que no se ofrecen.
 - Fotos o videos del espacio, de los simuladores y de personas en sesión.
 - Si se habla de tú o de usted.
+
+---
+
+## 7. Decisiones tomadas (23 de diciembre de 2026)
+
+- **Simulador:** un solo reto, mucho mejor hecho, que despierte curiosidad y deje con ganas de más (no tres retos).
+- **Estilo:** mini fábrica en 3D, en continuidad con el recorrido de la portada, con versión 2D automática en equipos lentos.
+- **Referencia real:** en PRAXIS existe una línea física; el simulador de la web debe parecerse a ella. Pendiente: su descripción.
+- **Trato:** tú.
