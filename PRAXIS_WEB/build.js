@@ -51,6 +51,7 @@ const map = {
   ICON_WA,
   JS_HERO: fs.readFileSync(path.join(__dirname, 'src', 'hero.js'), 'utf8'),
   JS_PAGE: fs.readFileSync(path.join(__dirname, 'src', 'page.js'), 'utf8'),
+  JS_GAME: fs.readFileSync(path.join(__dirname, 'src', 'game.js'), 'utf8'),
   FONT_LEXEND_300: b64(path.join(fonts, 'lexend-latin-300-normal.woff2')),
   FONT_LEXEND_500: b64(path.join(fonts, 'lexend-latin-500-normal.woff2')),
   FONT_MONO_400: b64(path.join(fonts, 'ibm-plex-mono-latin-400-normal.woff2')),

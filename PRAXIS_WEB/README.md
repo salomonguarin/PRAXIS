@@ -7,7 +7,7 @@ Sitio de una sola página de PRAXIS, Fábrica de Aprendizaje. Abre con el recorr
 | Sección | Qué hace el visitante |
 |---|---|
 | Recorrido 3D | Hace scroll y la cámara recorre una nave de aprendizaje: pasillo, giro al simulador de línea, tarjetas de formatos y vista aérea de las cinco áreas. Botón "Saltar recorrido" para quien tiene prisa. |
-| 01 Pruébalo | Usa un simulador de línea de producción: tiene tres mejoras y debe encontrar la estación que frena la línea (Teoría de Restricciones). Al terminar ve su resultado contra el máximo posible. |
+| 01 Pruébalo | Mini fábrica 3D: la línea hace 3 piezas/min, la meta es 5 y el visitante tiene 3 mejoras. Ve las piezas moverse y amontonarse ("Atasco"), una gráfica en vivo y un mensaje corto por cada decisión. Al final, una tarjeta con su resultado, la idea aprendida (Teoría de Restricciones) y una pregunta abierta que invita al siguiente reto en la línea física. En celular la línea se pone vertical; sin WebGL se muestra una versión plana. |
 | 02 Áreas | Elige una de las cinco áreas y ve su pregunta central, sus temas y un botón que marca esa área en el formulario. |
 | 03 Método | Experimentar, comprender, mejorar, y los ocho principios de aprendizaje. |
 | 04 Formatos | Lab, Simulation y Academy. |
@@ -24,7 +24,8 @@ Por qué WhatsApp y un formulario corto: ver [investigacion_contacto.md](investi
 - `index.html`: el sitio listo, en un solo archivo (fuentes, logos e ilustraciones incrustados). Solo carga three.js desde cdnjs.
 - `src/template.html`: estructura y estilos.
 - `src/hero.js`: el recorrido 3D (escena, cámara, tiempos de las tarjetas y diapositivas).
-- `src/page.js`: simulador, áreas, formulario, menú, WhatsApp y política de datos.
+- `src/game.js`: el simulador (motor, mini fábrica 3D, gráfica y mensajes). Los nombres y capacidades de las estaciones están al inicio, en `G.stations`, para ajustarlos a la línea física de PRAXIS.
+- `src/page.js`: áreas, formulario, menú, WhatsApp y política de datos.
 - `src/config.json`: datos de contacto y legales. **Es el único archivo que hay que tocar para activar el sitio.**
 - `build.js`: arma `index.html`.
 

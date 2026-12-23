@@ -195,3 +195,17 @@ Elegidas por parecido de concepto (aprendizaje experiencial para empresas, simul
 - **Estilo:** mini fábrica en 3D, en continuidad con el recorrido de la portada, con versión 2D automática en equipos lentos.
 - **Referencia real:** en PRAXIS existe una línea física; el simulador de la web debe parecerse a ella. Pendiente: su descripción.
 - **Trato:** tú.
+
+---
+
+## 8. Cambios aplicados a la página (23 de diciembre de 2026)
+
+- **Simulador nuevo:** mini fábrica 3D con meta visible (3 a 5 piezas/min), mejoras como puntos, capacidad escrita completa ("6 piezas/min"), piezas que se mueven y se amontonan con etiqueta "Atasco", gráfica en vivo con la meta punteada, mensajes de dos niveles (titular corto y una frase), pista al inicio que desaparece con la primera jugada, y tarjeta final con resultado, la idea aprendida y una pregunta abierta hacia el siguiente reto en la línea física. Versión vertical en celular y tablet, y versión plana sin WebGL.
+- **Contraste:** el gris mineral ya no se usa sobre fondos claros; ahí pasa a grafito.
+- **Letra:** ningún texto queda por debajo de 14 px (los números de los ejes de la gráfica están en 13 px); el texto de lectura sube a 17-18 px.
+- **Líneas:** las respuestas de las preguntas frecuentes, la nota de áreas y la política quedan en un máximo de 62-65 caracteres por línea.
+- **Botones:** menú, enlaces de navegación, opciones del formulario, enlace de la política, enlaces del pie, logo y botón de celular tienen al menos 44 px de alto.
+- **Textos:** la sección "Diferencia" se reescribió en frases cortas.
+- **Botón flotante de WhatsApp:** se aparta mientras se juega el simulador.
+
+Pendiente: ajustar el simulador a la línea física de PRAXIS cuando se tenga su descripción.

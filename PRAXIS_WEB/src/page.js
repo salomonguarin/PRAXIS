@@ -44,139 +44,6 @@ $$('[data-go]').forEach(b => b.addEventListener('click', () => {
   go(b.dataset.go);
 }));
 
-// ---------------- Simulador: encuentra la restriccion ----------------
-const SIM = {
-  arrival: 6,
-  base: [{ n: 'Corte', c: 6 }, { n: 'Ensamble', c: 5 }, { n: 'Pintura', c: 3 }, { n: 'Empaque', c: 5 }],
-  moves: 3,
-  secPerMin: 2         // segundos reales por cada minuto simulado
-};
-const simEl = $('#sim'), lineEl = $('#line'), feed = $('#feed');
-const mProd = $('#mProd'), mWip = $('#mWip'), mMoves = $('#mMoves'), outN = $('#outN'), lesson = $('#lesson');
-let st = [], movesLeft, simT, nextArr, done, outCount, simRun = false, finished = false;
-const sysRate = caps => Math.min(SIM.arrival, ...caps);
-function bestPossible() {
-  let best = 0;
-  const caps = SIM.base.map(s => s.c);
-  const rec = (k, arr) => { if (!k) { best = Math.max(best, sysRate(arr)); return; } arr.forEach((_, i) => { const a = arr.slice(); a[i]++; rec(k - 1, a); }); };
-  rec(SIM.moves, caps);
-  return best;
-}
-const BEST = bestPossible();
-const START = sysRate(SIM.base.map(s => s.c));
-
-function buildLine() {
-  lineEl.querySelectorAll('.st,.cv').forEach(n => n.remove());
-  const out = lineEl.querySelector('.out');
-  st = SIM.base.map((s, i) => {
-    const cv = document.createElement('div'); cv.className = 'cv'; cv.setAttribute('aria-hidden', 'true');
-    const b = document.createElement('button');
-    b.className = 'st'; b.type = 'button';
-    b.innerHTML = `<span class="q" aria-hidden="true"></span><span class="nm">${s.n}</span><span class="cap mono"><b>${s.c}</b><small> por min</small></span><span class="bar" aria-hidden="true"><i></i></span><span class="plus mono">+1 capacidad</span>`;
-    b.addEventListener('click', () => improve(i));
-    lineEl.insertBefore(cv, out); lineEl.insertBefore(b, out);
-    return { n: s.n, c: s.c, q: 0, busy: 0, left: 0, el: b, qEl: b.querySelector('.q'), capEl: b.querySelector('.cap b'), bar: b.querySelector('.bar i'), shownQ: -1 };
-  });
-  const cvLast = document.createElement('div'); cvLast.className = 'cv'; cvLast.setAttribute('aria-hidden', 'true');
-  lineEl.insertBefore(cvLast, out);
-}
-function resetSim() {
-  buildLine();
-  movesLeft = SIM.moves; simT = 0; nextArr = 0; done = []; outCount = 0; finished = false;
-  feed.textContent = 'Toca una estación para darle una mejora.';
-  lesson.hidden = true; simEl.classList.remove('end');
-  updateLabels(true);
-}
-function stLabel(s) { return `${s.n}: ${s.c} piezas por minuto. Toca para mejorarla.`; }
-function updateLabels(all) {
-  st.forEach(s => { s.capEl.textContent = s.c; s.el.setAttribute('aria-label', stLabel(s)); s.el.disabled = movesLeft <= 0; });
-  mMoves.textContent = movesLeft;
-}
-function improve(i) {
-  if (movesLeft <= 0) return;
-  const caps = st.map(s => s.c), before = sysRate(caps), wasMin = caps[i] === Math.min(...caps);
-  st[i].c++; movesLeft--;
-  const after = sysRate(st.map(s => s.c));
-  const s = st[i];
-  s.el.classList.remove('bump'); void s.el.offsetWidth; s.el.classList.add('bump');
-  let msg;
-  if (after > before) {
-    const mins = st.filter(x => x.c === Math.min(...st.map(y => y.c))).map(x => x.n);
-    const list = mins.length > 1 ? mins.slice(0, -1).join(', ') + ' y ' + mins[mins.length - 1] : mins[0];
-    let next = '';
-    if (after >= SIM.arrival) next = ' La línea ya va al ritmo de la entrada.';
-    else if (mins.length === 1 && mins[0] === s.n) next = ` ${s.n} sigue siendo la estación más lenta.`;
-    else if (mins.length > 1) next = ` Ahora ${list} van al mismo ritmo: para subir más, habría que mejorarlas todas.`;
-    else next = ` Ahora la estación más lenta es ${list}.`;
-    msg = `La producción sube de ${before} a ${after} piezas por minuto: ${s.n} era la restricción.` + next;
-  } else if (wasMin) {
-    msg = `${s.n} era una de las estaciones más lentas, pero no la única. La producción sigue en ${after} por minuto.`;
-  } else {
-    msg = `La producción sigue en ${after} piezas por minuto. ${s.n} no era la restricción: una línea va al ritmo de su estación más lenta.`;
-  }
-  if (movesLeft === 0) {
-    finished = true;
-    msg += ` Terminaste: de ${START} a ${after} piezas por minuto. Con tres mejoras, lo máximo posible era ${BEST}.`;
-    lesson.hidden = false; simEl.classList.add('end');
-    track('simulador_completado', { resultado: after, maximo: BEST });
-  }
-  feed.textContent = msg;
-  updateLabels();
-}
-$('#simReset').addEventListener('click', resetSim);
-
-function stepSim(dt) {
-  simT += dt;
-  while (nextArr <= simT) { st[0].q++; nextArr += 1 / SIM.arrival; }
-  st.forEach((s, i) => {
-    if (s.busy) {
-      s.left -= dt;
-      if (s.left <= 0) {
-        s.busy = 0;
-        if (i < st.length - 1) st[i + 1].q++; else { done.push(simT); outCount++; }
-      }
-    }
-    if (!s.busy && s.q > 0) { s.q--; s.busy = 1; s.left = 1 / s.c; }
-  });
-  while (done.length && done[0] < simT - 3) done.shift();
-}
-function drawSim() {
-  st.forEach(s => {
-    s.bar.style.transform = `scaleX(${s.busy ? clamp(1 - s.left * s.c) : 0})`;
-    const q = Math.min(s.q, 999);
-    if (q !== s.shownQ) {
-      // solo se agregan o quitan las piezas que cambian, para que la animacion no se reinicie
-      const shown = Math.min(q, 18), extra = q - shown;
-      let em = s.qEl.querySelector('em');
-      const boxes = s.qEl.querySelectorAll('i');
-      for (let k = boxes.length; k < shown; k++) s.qEl.insertBefore(document.createElement('i'), em);
-      for (let k = boxes.length - 1; k >= shown; k--) boxes[k].remove();
-      if (extra > 0) { if (!em) { em = document.createElement('em'); s.qEl.appendChild(em); } em.textContent = '+' + extra; }
-      else if (em) em.remove();
-      s.shownQ = q;
-      s.el.classList.toggle('jam', q >= 8);
-    }
-  });
-  const win = Math.min(simT, 3);
-  mProd.textContent = simT < 1.5 ? '...' : Math.round(done.length / win);
-  mWip.textContent = st.reduce((a, s) => a + s.q + s.busy, 0);
-  outN.textContent = outCount;
-}
-let simLast = 0;
-function simLoop(now) {
-  if (!simRun) return;
-  const dt = Math.min(.1, (now - (simLast || now)) / 1000); simLast = now;
-  const sdt = dt / SIM.secPerMin;
-  for (let k = 0; k < 4; k++) stepSim(sdt / 4);
-  drawSim();
-  requestAnimationFrame(simLoop);
-}
-new IntersectionObserver(([en]) => {
-  if (en.isIntersecting && !simRun) { simRun = true; simLast = 0; requestAnimationFrame(simLoop); }
-  else if (!en.isIntersecting) simRun = false;
-}, { threshold: .15 }).observe(simEl);
-resetSim();
-
 // ---------------- Areas ----------------
 const AREAS = [
   { id: 'strategy', n: 'Strategy', sub: 'Estrategia y toma de decisiones', q: '¿Qué debemos decidir?', f: ['Pensamiento estratégico', 'Resolución de problemas', 'Toma de decisiones', 'Pensamiento sistémico', 'Teoría de Restricciones', 'Gestión empresarial'] },
@@ -307,4 +174,8 @@ if (CFG.correo) { const a = document.createElement('a'); a.href = 'mailto:' + CF
 if (CFG.direccion || CFG.ciudad) { const s = document.createElement('span'); s.textContent = [CFG.direccion, CFG.ciudad].filter(Boolean).join(', '); fc.appendChild(s); }
 
 // el boton flotante se oculta cuando el pie (que ya tiene WhatsApp) esta a la vista
-new IntersectionObserver(([en]) => $('#waFab').classList.toggle('away', en.isIntersecting), { threshold: .2 }).observe($('footer'));
+{ // el boton flotante se aparta en el pie de pagina y mientras se juega el simulador
+  const away = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? away.add(e.target) : away.delete(e.target)); $('#waFab').classList.toggle('away', away.size > 0); }, { threshold: .2 });
+  io.observe($('footer')); io.observe($('#gStage'));
+}
