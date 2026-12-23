@@ -25,6 +25,8 @@ Versiones pedidas: logo completo (PRAXIS con el descriptor) y solo la X.
 
 **Etapa 2 · parte 1 entregada** (`02_Etapa_2_Identidad_Visual/sistema_parte_1/`): área de seguridad (1 H), tamaños mínimos, usos incorrectos, paleta monocromática con HEX, RGB y CMYK (Pantone por validar con guía física), tipografía Lexend Exa, Lexend e IBM Plex Mono, y mockups de fachada, recepción y señalización, redes sociales y web.
 
+**Manual en versión web** (`web/`): una sola página con menú por secciones (marca, logotipo, color, tipografía, redes sociales, web, voz, áreas, espacio, archivos). Redes sociales va antes que el espacio físico, a pedido del cliente, con perfil, formatos y medidas, plantillas, reglas de composición, pilares de contenido, tono y lista de verificación. Se abre con `web/index.html` desde un servidor local (por ejemplo `python3 -m http.server` dentro de `web/`).
+
 **Siguiente:** parte 2 del sistema (sistema gráfico, fotografía, identidad verbal, arquitectura de áreas), demás aplicaciones y Etapa 3 (manual final).
 
 ## Estructura de la carpeta
