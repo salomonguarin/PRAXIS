@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRAXIS Fábrica de Aprendizaje</title>
+<meta name="claude:search" content="Página de inicio de PRAXIS, Fábrica de Aprendizaje, con una portada que se recorre con el scroll: la cámara vuela por una nave de aprendizaje en 3D, gira hacia un simulador de línea y sube a una vista aérea de las cinco áreas. Sobre el recorrido aparecen letreros, una tarjeta de vidrio, tres tarjetas de formatos y dos diapositivas finales. Estética monocromática negra y blanca, como un sitio de recorrido cinematográfico o un scrollytelling en 3D.">
+<style>
+@font-face{font-family:"Lexend";src:url(data:font/woff2;base64,{{FONT_LEXEND_400}}) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lexend Exa";src:url(data:font/woff2;base64,{{FONT_EXA_300}}) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Lexend Exa";src:url(data:font/woff2;base64,{{FONT_EXA_400}}) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lexend Exa";src:url(data:font/woff2;base64,{{FONT_EXA_500}}) format("woff2");font-weight:500;font-display:swap}
+
+/* PRAXIS: negro carbon, grafito, gris mineral, niebla, hueso y blanco. Sin color de acento. */
+:root{
+  --stage:#0B0B0C; --ink:#111111; --graphite:#3A3A3C; --mineral:#8C8E90; --mist:#E6E6E3; --bone:#F3F3F0; --text:#fff;
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+  --s:max(calc(100vw / 1600), calc(100vh / 900));
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:dark;
+}
+@media (max-width:820px),(max-aspect-ratio:3/4){:root{--u:min(calc(100vw / 390), calc(100vh / 844))}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--stage);color:#fff}
+body{font-family:"Lexend",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.exa{font-family:"Lexend Exa","Lexend",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+
+.stage{position:fixed;inset:0;overflow:hidden;background:var(--stage)}
+#plate,#film{position:absolute;left:50%;top:50%;width:calc(1600 * var(--s));height:calc(900 * var(--s));transform:translate(-50%,-50%)}
+#plate{background:radial-gradient(60% 50% at 50% 48%,#1c1c1e 0,#0b0b0c 70%);display:flex;align-items:center;justify-content:center}
+#plate img{width:calc(560 * var(--s));opacity:.9}
+#film{opacity:0;transition:opacity .4s}
+#film.on{opacity:1}
+.vignette{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,6,.6) 0,transparent 16%),linear-gradient(0deg,rgba(5,5,6,.5) 0,transparent 30%)}
+.scene{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;pointer-events:none}
+.scene>*{position:absolute;left:0;top:0;will-change:transform,opacity}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:20;height:calc(90 * var(--u));padding:0 calc(26 * var(--u)) 0 calc(46 * var(--u));display:flex;align-items:center}
+.logo img{display:block;height:calc(34 * var(--u));width:auto}
+.links{display:flex;gap:calc(40 * var(--u));margin-left:calc(60 * var(--u));font-size:calc(16 * var(--u));list-style:none}
+.links a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:calc(5 * var(--u))}
+.links svg{width:calc(11 * var(--u));height:calc(11 * var(--u))}
+.right{margin-left:auto;display:flex;align-items:center;gap:calc(36 * var(--u));font-size:calc(16 * var(--u))}
+.right .srch{width:calc(24 * var(--u));height:calc(24 * var(--u))}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:calc(46 * var(--u));padding:0 calc(26 * var(--u));border-radius:999px;background:#fff;color:var(--ink);font-size:calc(16 * var(--u));white-space:nowrap}
+.pill.line{background:rgba(11,11,12,.25);color:#fff;border:1px solid rgba(255,255,255,.8)}
+.dot{position:fixed;right:calc(26 * var(--u));bottom:calc(27 * var(--u));width:calc(32 * var(--u));height:calc(32 * var(--u));border-radius:50%;background:#fff;z-index:20;display:flex;align-items:center;justify-content:center}
+
+/* titular de portada */
+#hero{position:fixed;left:calc(40 * var(--u));bottom:calc(40 * var(--u));transform-origin:0 100%;z-index:5;pointer-events:none}
+#hero h1{font-weight:400;font-size:calc(76 * var(--u));line-height:.98;transform:perspective(calc(1400 * var(--u))) rotateY(16deg) rotateZ(-3deg);transform-origin:0 100%}
+
+/* escena */
+#wall{font-weight:400;font-size:78px;line-height:.95;color:rgba(255,255,255,.88);white-space:nowrap}
+.glass{background:linear-gradient(160deg,rgba(58,58,60,.5),rgba(12,12,13,.62));border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+#zone{width:330px;padding:26px 26px 24px;transform-origin:0 50%}
+#zone h3{font-weight:400;font-size:28px;line-height:1.04}
+#zone p{font-size:14px;line-height:1.45;color:rgba(255,255,255,.78);margin:12px 0 0}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.more>div{overflow:hidden}
+.more span{display:block;padding-top:14px;font-size:12px;letter-spacing:.16em;color:var(--mist)}
+#zone.open .more{grid-template-rows:1fr}
+.btns{display:flex;gap:10px;margin-top:18px}
+.btn{height:38px;padding:0 18px;border-radius:999px;font-size:14px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;white-space:nowrap}
+.btn.out{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+#zone .btn.out{display:none}
+#zone.open .btn.out{display:inline-flex}
+#plans{display:flex;align-items:flex-end;gap:0;perspective:1200px;transform-origin:0 100%}
+.plan{width:240px;margin-right:-14px;padding:14px 14px 16px;transform-origin:50% 100%;transition:transform .5s var(--ease)}
+.plan .ph{height:150px;border-radius:10px;background:#1a1a1b center/cover no-repeat}
+.plan h4{font-family:"Lexend Exa","Lexend",sans-serif;font-weight:400;font-size:21px;text-transform:uppercase;margin:12px 0 2px}
+.plan .sub{font-size:11px;letter-spacing:.14em;color:var(--mist);text-transform:uppercase}
+.plan p{font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.75);margin:8px 0 12px;min-height:54px}
+.plan .btn{width:100%;height:36px;font-size:13px;justify-content:center}
+.plan:nth-child(3){z-index:2}
+.plan.lift{transform:perspective(1200px) rotateY(-6deg) translateY(-20px) scale(1.4)!important;transform-origin:30% 100%}
+
+/* diapositivas finales */
+#over{position:fixed;left:50%;top:50%;width:calc(1000 * var(--u));height:0;transform:translate(-50%,-46%);text-align:center;pointer-events:none;z-index:6}
+.slide{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
+.slide h2{font-weight:300;font-size:calc(62 * var(--u));line-height:1.04;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.slide .pill{margin-top:calc(30 * var(--u));height:calc(48 * var(--u));font-size:calc(16 * var(--u))}
+.lead{font-size:calc(28 * var(--u));line-height:1.3;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.big{font-weight:400;font-size:calc(58 * var(--u));line-height:1;margin-top:calc(18 * var(--u))}
+#arrows{position:fixed;left:0;right:0;top:50%;z-index:7;pointer-events:none}
+#arrows button{position:absolute;top:0;transform:translateY(-50%);width:calc(44 * var(--u));height:calc(44 * var(--u));border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(11,11,12,.35);display:flex;align-items:center;justify-content:center;pointer-events:auto}
+#arrows svg{width:40%;height:40%}
+#prev{left:calc(30 * var(--u))}#next{right:calc(30 * var(--u))}
+#dots{position:fixed;left:50%;bottom:calc(34 * var(--u));transform:translateX(-50%);display:flex;gap:calc(8 * var(--u));z-index:7}
+#dots i{display:block;width:calc(10 * var(--u));height:calc(3 * var(--u));background:rgba(255,255,255,.4);transition:width .4s,background .4s}
+#dots i.on{width:calc(30 * var(--u));background:#fff}
+#track{height:900vh}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:820px),(max-aspect-ratio:3/4){
+  .nav{height:calc(70 * var(--u))}
+  .logo img{height:calc(24 * var(--u))}
+  .links,.right .txt,.right .srch{display:none}
+  .pill{height:calc(38 * var(--u));font-size:calc(13 * var(--u));padding:0 calc(18 * var(--u))}
+  .dot{width:calc(26 * var(--u));height:calc(26 * var(--u));right:calc(16 * var(--u));bottom:calc(18 * var(--u))}
+  #hero{left:calc(18 * var(--u));bottom:calc(70 * var(--u))}
+  #hero h1{font-size:calc(40 * var(--u))}
+  #over{width:calc(360 * var(--u))}
+  .slide h2{font-size:calc(34 * var(--u))}
+  .lead{font-size:calc(18 * var(--u))}
+  .big{font-size:calc(30 * var(--u))}
+  #arrows button{width:calc(36 * var(--u));height:calc(36 * var(--u))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="stage" aria-hidden="true">
+  <div id="plate"><img src="{{SVG_LOGO}}" alt=""></div>
+  <canvas id="film"></canvas>
+  <div class="vignette"></div>
+  <div class="scene" id="scene">
+    <div id="wall" class="exa">Pensar<br>mejor.</div>
+    <div id="zone" class="glass">
+      <h3 class="exa">Mejora<br>continua</h3>
+      <p>Lean, Sistema de Producción Toyota y gestión de restricciones, practicados en una línea simulada.</p>
+      <div class="more"><div><span>PRAXIS OPERATIONS</span></div></div>
+      <div class="btns"><button class="btn">Explorar</button><button class="btn out">Agendar una sesión</button></div>
+    </div>
+    <div id="plans">
+      <div class="plan glass"><div class="ph" style="background-image:url('{{ART_LAB}}')"></div><h4>Lab</h4><div class="sub">Experimentación</div><p>Espacios de práctica especializada para probar antes de implementar.</p><button class="btn">Ver laboratorios</button></div>
+      <div class="plan glass"><div class="ph" style="background-image:url('{{ART_SIM}}')"></div><h4>Simulation</h4><div class="sub">Escenarios</div><p>Decisiones y consecuencias en entornos controlados.</p><button class="btn out">Ver simulaciones</button></div>
+      <div class="plan glass"><div class="ph" style="background-image:url('{{ART_ACA}}')"></div><h4>Academy</h4><div class="sub">Programas</div><p>Procesos estructurados para desarrollar competencias y capacidades organizacionales.</p><button class="btn">Ver programas</button></div>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <a class="logo" href="#" aria-label="PRAXIS, Fábrica de Aprendizaje"><img src="{{SVG_WORDMARK}}" alt="PRAXIS"></a>
+  <ul class="links">
+    <li><a href="#">Inicio</a></li>
+    <li><a href="#">Áreas <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a></li>
+    <li><a href="#">Laboratorios <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a></li>
+    <li><a href="#">Programas <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></a></li>
+    <li><a href="#">Nosotros</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <div class="right">
+    <a class="txt" href="#" style="color:#fff;text-decoration:none">Ingresar</a>
+    <svg class="srch" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-label="Buscar"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/></svg>
+    <a class="pill" href="#" style="text-decoration:none">Agenda una visita</a>
+  </div>
+</header>
+
+<div id="hero"><h1 class="exa">Experimentar.<br>Comprender.<br>Mejorar.</h1></div>
+
+<div id="over">
+  <div class="slide" id="s1"><h2 class="exa">Donde el conocimiento<br>se convierte en acción.</h2><a class="pill line" href="#" style="text-decoration:none;pointer-events:auto">Conocer PRAXIS</a></div>
+  <div class="slide" id="s2"><p class="lead">Cinco áreas. Una sola<br>fábrica de aprendizaje.</p><p class="big exa">Agenda una visita</p><a class="pill" href="#" style="text-decoration:none;margin-top:calc(26 * var(--u));pointer-events:auto">Conocer PRAXIS</a></div>
+</div>
+<div id="arrows">
+  <button id="prev" aria-label="Anterior"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button>
+  <button id="next" aria-label="Siguiente"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button>
+</div>
+<div id="dots"><i class="on"></i><i></i></div>
+<button class="dot" aria-label="Volver al inicio"></button>
+<p class="sr">PRAXIS, Fábrica de Aprendizaje. Experimentar, comprender, mejorar.</p>
+<div id="track"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lin = (t, a, b) => clamp((t - a) / (b - a));
+const mix = (a, b, t) => a + (b - a) * t;
+const easeOut = x => 1 - (1 - x) ** 3, easeIn = x => x ** 3;
+const easeIO = x => x < .5 ? 4 * x ** 3 : 1 - ((-2 * x + 2) ** 3) / 2;
+function show(el, op, tr, blur) {
+  el.style.opacity = op.toFixed(3);
+  el.style.visibility = op < .01 ? 'hidden' : 'visible';
+  el.style.filter = blur > .05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+  if (tr != null) el.style.transform = tr;
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Tiempo del recorrido (T, 0 a 9,8 s) a tiempo de camara (0 a 6,12 s): la camara se detiene en la estacion mientras pasan las tarjetas.
+const KEYS = [[0, 0], [4.3, 3.62], [6.0, 3.95], [7.0, 4.3], [7.6, 4.45], [8.6, 5.96], [9.8, 6.12]];
+function filmTime(T) {
+  for (let i = 1; i < KEYS.length; i++) {
+    const [a, fa] = KEYS[i - 1], [b, fb] = KEYS[i];
+    if (T <= b) return mix(fa, fb, clamp((T - a) / (b - a)));
+  }
+  return 6.12;
+}
+
+const scene = $('#scene'), canvas = $('#film');
+const els = { wall: $('#wall'), zone: $('#zone'), plans: $('#plans'), hero: $('#hero'), s1: $('#s1'), s2: $('#s2'), arrows: $('#arrows'), dots: $('#dots') };
+const cards = [...document.querySelectorAll('.plan')];
+const dotEls = [...document.querySelectorAll('#dots i')];
+let S = 1, VW = 1600, VX0 = 0, narrow = false, tight = false;
+const fx = (x, w, pad = 24) => Math.min(Math.max(x, VX0 + pad), VX0 + VW - w - pad);
+
+// ---------------- Mundo 3D: una nave de aprendizaje ----------------
+let R = null, cam = null, world = null, fade = [], fog = null, dirty = true;
+const LOGO_SRC = $('#plate img').src;
+
+function canvasTex(w, h, draw) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+function screenTex(seed) {
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return canvasTex(256, 144, (g, w, h) => {
+    g.fillStyle = '#121213'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1;
+    for (let x = 16; x < w; x += 24) { g.beginPath(); g.moveTo(x, 10); g.lineTo(x, h - 10); g.stroke(); }
+    g.strokeStyle = '#E6E6E3'; g.lineWidth = 2; g.beginPath();
+    let y = h * .6; g.moveTo(12, y);
+    for (let x = 12; x < w - 12; x += 12) { y = clamp(y + (rnd() - .55) * 26, 20, h - 20); g.lineTo(x, y); }
+    g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.75)';
+    for (let i = 0; i < 6; i++) { const bh = 8 + rnd() * 40; g.fillRect(150 + i * 16, h - 14 - bh, 9, bh); }
+  });
+}
+function flowTex() {
+  return canvasTex(1024, 320, (g, w, h) => {
+    g.fillStyle = '#101011'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#E6E6E3'; g.fillStyle = '#E6E6E3'; g.lineWidth = 3;
+    g.font = '400 30px "Lexend Exa", sans-serif'; g.fillText('SIMULACIÓN DE LÍNEA', 40, 62);
+    const xs = [60, 290, 520, 750];
+    xs.forEach((x, i) => {
+      g.strokeRect(x, 120, 190, 110);
+      g.font = '400 22px "Lexend", sans-serif'; g.fillText(['Entrada', 'Proceso', 'Control', 'Salida'][i], x + 18, 185);
+      if (i < 3) { g.beginPath(); g.moveTo(x + 200, 175); g.lineTo(x + 222, 175); g.stroke(); g.beginPath(); g.moveTo(x + 222, 168); g.lineTo(x + 230, 175); g.lineTo(x + 222, 182); g.fill(); }
+    });
+    g.fillStyle = 'rgba(255,255,255,.4)'; g.font = '400 20px "Lexend", sans-serif'; g.fillText('Tiempo de ciclo · Inventario en proceso · Restricción', 60, 280);
+  });
+}
+function textTex(lines, size, w, h, weight = 400, alpha = 1) {
+  return canvasTex(w, h, (g) => {
+    g.fillStyle = `rgba(255,255,255,${alpha})`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `${weight} ${size}px "Lexend Exa", sans-serif`;
+    lines.forEach((l, i) => g.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * size * 1.06));
+  });
+}
+
+function buildWorld() {
+  world = new THREE.Scene();
+  world.background = new THREE.Color(0x0b0b0c);
+  fog = new THREE.FogExp2(0x0b0b0c, .022); world.fog = fog;
+  world.add(new THREE.HemisphereLight(0xffffff, 0x202022, .38));
+  const M = (c, o = {}) => new THREE.MeshLambertMaterial(Object.assign({ color: c }, o));
+  const B = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+  const box = (w, h, d, m, x, y, z, parent = world) => { const k = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); k.position.set(x, y, z); parent.add(k); return k; };
+  const plane = (w, h, m, x, y, z, rx = 0, ry = 0, parent = world) => { const k = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); k.position.set(x, y, z); k.rotation.set(rx, ry, 0); parent.add(k); return k; };
+  const L = 12, Z0 = 56, Z1 = -68, H = 7, len = Z0 - Z1, zc = (Z0 + Z1) / 2;
+
+  // suelo, pista central y cinta blanca de demarcacion
+  plane(2 * L, len, M(0x19191a), 0, 0, zc, -Math.PI / 2);
+  plane(4, len, M(0x0f0f10), 0, .005, zc, -Math.PI / 2);
+  const tape = B(0xd9d9d6);
+  [-2.1, 2.1].forEach(x => plane(.07, len, tape, x, .01, zc, -Math.PI / 2));
+  // muros y techo
+  const wallM = M(0x1c1c1e);
+  plane(len, H, wallM, -L, H / 2, zc, 0, Math.PI / 2);
+  plane(len, H, wallM, L, H / 2, zc, 0, -Math.PI / 2);
+  plane(2 * L, H, wallM, 0, H / 2, Z1, 0, 0);
+  const ceilM = M(0x141415, { transparent: true });
+  const ceil = plane(2 * L, len, ceilM, 0, H, zc, Math.PI / 2);
+  fade.push(ceilM);
+  // pilares y juntas de muro
+  const pil = M(0x232325);
+  for (let z = 48; z > Z1; z -= 12) { box(.6, H, .6, pil, -L + .3, H / 2, z); box(.6, H, .6, pil, L - .3, H / 2, z); }
+  // luces lineales colgantes
+  const lightM = B(0xffffff, { transparent: true });
+  fade.push(lightM);
+  for (let z = 50; z > Z1 + 4; z -= 10) [-6, 0, 6].forEach(x => box(.14, .05, 7.2, lightM, x, 6.55, z - 3.6));
+  for (let z = 44; z > Z1; z -= 18) { const p = new THREE.PointLight(0xffffff, .95, 30, 2); p.position.set(0, 6.2, z); world.add(p); }
+  [-7, 7].forEach(x => { for (let z = 40; z > Z1; z -= 24) { const p = new THREE.PointLight(0xffffff, .45, 18, 2); p.position.set(x, 5.5, z); world.add(p); } });
+
+  // estaciones de trabajo a ambos lados
+  const body = M(0x2a2a2c), top = M(0xe6e6e3), frame = M(0x0c0c0d), cube = M(0xf3f3f0);
+  let seed = 7;
+  for (let z = 44; z > -42; z -= 12) {
+    // izquierda: mesas con monitores hacia el pasillo
+    box(1.5, .06, 3.4, top, -8, .78, z);
+    box(1.3, .74, .08, body, -8, .38, z - 1.5); box(1.3, .74, .08, body, -8, .38, z + 1.5);
+    [-1, 1].forEach(dz => {
+      box(.05, .8, 1.3, frame, -8.5, 1.32, z + dz);
+      plane(1.18, .68, B(0xffffff, { map: screenTex(seed++) }), -8.47, 1.32, z + dz, 0, Math.PI / 2);
+    });
+    // derecha: modulos de simulacion con pantalla grande
+    [-1.6, 1.6].forEach(dz => box(.12, 2.6, .12, body, 9.5, 1.3, z + dz));
+    box(1.6, .08, 3.5, body, 9, 2.6, z);
+    box(1.4, .06, 3.2, top, 8.4, .9, z); box(1.2, .84, .08, body, 8.4, .45, z);
+    box(.06, 1.2, 2.2, frame, 9.45, 1.7, z);
+    plane(2.05, 1.08, B(0xffffff, { map: screenTex(seed++) }), 9.41, 1.7, z, 0, -Math.PI / 2);
+    for (let i = 0; i < 3; i++) box(.28, .28, .28, cube, 8.3, 1.07, z - .8 + i * .8);
+  }
+  // pantalla de gemelo digital en el muro derecho
+  plane(9, 3.2, B(0xffffff, { map: screenTex(99) }), L - .05, 3.8, -18, 0, -Math.PI / 2);
+
+  // estacion del giro: simulador de linea (PRAXIS Operations)
+  const st = new THREE.Group(); world.add(st);
+  box(2.4, .86, 13, body, -8.6, .43, -58, st);
+  box(2.6, .06, 13.2, top, -8.6, .89, -58, st);
+  box(1, .07, 12.4, M(0x0a0a0b), -8.6, .95, -58, st);
+  for (let i = 0; i < 12; i++) box(.48, .48, .48, cube, -8.6, 1.22, -63.6 + i * 1.02, st);
+  [-62, -58, -54].forEach(z => { box(.08, 1.5, .08, frame, -9.7, 1.65, z, st); box(.05, .5, .8, frame, -9.7, 2.5, z, st); plane(.72, .42, B(0xffffff, { map: screenTex(z + 300) }), -9.67, 2.5, z, 0, Math.PI / 2, st); });
+  plane(9.5, 3, B(0xffffff, { map: flowTex() }), -L + .06, 4.3, -58, 0, Math.PI / 2, st);
+  // demarcacion de la estacion
+  const rect = (x0, x1, z0, z1, m) => { plane(x1 - x0, .08, m, (x0 + x1) / 2, .012, z0, -Math.PI / 2); plane(x1 - x0, .08, m, (x0 + x1) / 2, .012, z1, -Math.PI / 2); plane(.08, Math.abs(z1 - z0), m, x0, .012, (z0 + z1) / 2, -Math.PI / 2); plane(.08, Math.abs(z1 - z0), m, x1, .012, (z0 + z1) / 2, -Math.PI / 2); };
+
+  // areas demarcadas en el piso, con su nombre (se leen desde la vista aerea)
+  const zones = [['STRATEGY', -1, 46, 24], ['LEADERSHIP', -1, 18, -6], ['OPERATIONS', -1, -46, -66], ['SIMULATION', 1, 46, 14], ['DIGITAL TWINS', 1, 4, -36]];
+  const zoneM = B(0xffffff, { transparent: true, opacity: .55 });
+  const labels = [];
+  zones.forEach(([name, side, z0, z1]) => {
+    const x0 = side < 0 ? -L + .8 : 2.9, x1 = side < 0 ? -2.9 : L - .8;
+    rect(x0, x1, z0, z1, zoneM);
+    const tex = textTex([name], 92, 1024, 160, 400, 1);
+    const m = B(0xffffff, { map: tex, transparent: true, opacity: .2, depthWrite: false });
+    const g = new THREE.Group(); g.position.set(side * 4.1, .03, (z0 + z1) / 2); g.rotation.y = Math.PI / 2; world.add(g);
+    plane(11, 1.72, m, 0, 0, 0, -Math.PI / 2, 0, g);
+    labels.push(m);
+  });
+
+  // letreros colgantes
+  const signs = {};
+  const img = new Image();
+  img.onload = () => {
+    const t = canvasTex(1124, 502, (g, w, h) => g.drawImage(img, 0, 0, w, h));
+    signs.a.material.map = t; signs.a.material.needsUpdate = true; dirty = true;
+  };
+  img.src = LOGO_SRC;
+  signs.a = plane(7.4, 3.3, B(0xffffff, { transparent: true, opacity: 0, depthWrite: false }), 0, 5.05, 8);
+  signs.b = plane(8.4, 3.2, B(0xffffff, { transparent: true, depthWrite: false }), 0, 5.1, -30);
+  document.fonts.load('400 64px "Lexend Exa"').then(() => {
+    signs.b.material.map = textTex(['APRENDER', 'HACIENDO.'], 150, 1100, 420, 400); signs.b.material.needsUpdate = true;
+    st.children.forEach(c => { if (c.material && c.material.map && c.geometry.parameters.width === 9.5) { c.material.map = flowTex(); c.material.needsUpdate = true; } });
+    labels.forEach((m, i) => { m.map = textTex([zones[i][0]], 92, 1024, 160, 400, 1); m.needsUpdate = true; });
+    dirty = true;
+  });
+  return { signs, labels, lightM, ceilM, zoneM };
+}
+
+// Camara: vuelo por el pasillo, giro a la izquierda hacia el simulador, pausa y ascenso a la vista aerea.
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+let Q = null;
+function placeCamera(f, w) {
+  if (!Q) {
+    // vista final: aerea en tres cuartos, con el pasillo de izquierda a derecha y las areas a ambos lados
+    Q = { st: V(-1.6, 1.62, -58), top: V(25, 33, -6), topLook: V(-3.5, 0, -6) };
+  }
+  const u = lin(f, 0, 2.7), g = u * u * (3 - 2 * u) * .7 + easeIn(u) * .3;
+  const fly = V(0, 1.72, mix(50, -50, g));
+  const r = easeIO(lin(f, 2.5, 3.6));
+  const yaw = r * Math.PI / 2;
+  const pos = fly.clone().lerp(Q.st, r);
+  pos.x += -lin(f, 3.6, 4.45) * .35;                       // leve acercamiento durante la pausa
+  const look = pos.clone().add(V(-Math.sin(yaw) * 10, mix(-.05, -.37, r), -Math.cos(yaw) * 10));
+  // ascenso: el ojo y el punto de mira se desplazan juntos; el vector "arriba" pasa de vertical a -x
+  const e = easeIO(lin(f, 4.45, 5.95));
+  const eye = pos.clone().lerp(Q.top, e), aim = look.clone().lerp(Q.topLook, e);
+  cam.position.copy(eye);
+  cam.up.copy(V(0, 1, 0).lerp(V(-1, 0, 0), easeIO(lin(e, .1, .9))).normalize());
+  cam.lookAt(aim);
+  // corte: el techo, las luces y los letreros desaparecen al subir
+  const cut = 1 - lin(e, .04, .3);
+  w.ceilM.opacity = cut; w.ceilM.visible = cut > .01;
+  w.lightM.opacity = cut; w.lightM.visible = cut > .01;
+  fog.density = mix(.022, .0035, e);
+  w.labels.forEach(m => m.opacity = mix(.2, .9, lin(e, .3, .9)));
+  w.zoneM.opacity = mix(.4, .85, e);
+  const sa = w.signs.a.material, sb = w.signs.b.material;
+  sa.opacity = cut * (sa.map ? 1 : 0); sa.visible = sa.opacity > .01;
+  sb.opacity = cut * lin(f, 1.2, 1.6); sb.visible = sb.opacity > .01;
+}
+
+function initGL() {
+  if (!window.THREE) return false;
+  try {
+    R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  } catch (err) { return false; }
+  R.outputEncoding = THREE.sRGBEncoding;
+  cam = new THREE.PerspectiveCamera(50, 16 / 9, .1, 400);
+  return true;
+}
+
+// ---------------- Disposicion y diapositivas ----------------
+function layout() {
+  S = Math.max(innerWidth / 1600, innerHeight / 900);
+  VW = innerWidth / S; VX0 = 800 - VW / 2; narrow = VW < 760; tight = VW < 560;
+  scene.style.transform = `translate(${-800 * S}px, ${-450 * S}px) scale(${S})`;
+  cards.forEach((c, i) => { c.style.marginRight = tight ? '-150px' : '-14px'; c.style.zIndex = i === 2 ? 2 : (tight && i === 1 ? 1 : ''); });
+  if (R) {
+    const w = Math.round(1600 * S), h = Math.round(900 * S);
+    R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5, 2600 / w));
+    R.setSize(w, h, false);
+  }
+  dirty = true;
+}
+addEventListener('resize', layout);
+
+let slideManual = null, slideMix = 0;
+$('#next').addEventListener('click', () => { slideManual = 1; });
+$('#prev').addEventListener('click', () => { slideManual = 0; });
+$('.dot').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' }));
+els.zone.addEventListener('mouseenter', () => els.zone.classList.add('open'));
+els.zone.addEventListener('mouseleave', () => els.zone.classList.remove('open'));
+cards[2].addEventListener('mouseenter', () => cards[2].classList.add('lift'));
+cards[2].addEventListener('mouseleave', () => cards[2].classList.remove('lift'));
+
+function beats(T) {
+  // titular de portada: se va antes de que llegue la tarjeta de la estacion
+  const hOut = lin(T, 3.1, 3.7);
+  show(els.hero, 1 - hOut, `translateX(${-hOut * 40}px)`, hOut * 8);
+
+  // frase en el muro
+  const wIn = easeOut(lin(T, 3.3, 4.2)), wOut = easeIn(lin(T, 6.0, 6.6));
+  show(els.wall, wIn * (1 - wOut) * .92, `translate(${fx(1040, els.wall.offsetWidth) - wOut * 420 + (1 - wIn) * 260}px, 175px) perspective(900px) rotateY(-10deg)`, (1 - wIn) * 6 + wOut * 8);
+
+  // tarjeta de vidrio
+  const zIn = easeOut(lin(T, 3.95, 4.3)), zOut = lin(T, 5.95, 6.3), zo = zIn * (1 - zOut);
+  show(els.zone, zo, `translate(${fx(170, 330) - zOut * 160}px, ${narrow ? 390 : 330}px) perspective(1000px) rotateY(16deg) scale(${.94 + .06 * zIn})`, (1 - zIn) * 10 + zOut * 12);
+  els.zone.style.pointerEvents = zo > .5 ? 'auto' : 'none';
+  if (zo < .5) els.zone.classList.remove('open');
+
+  // tarjetas de formatos
+  const pOut = easeIn(lin(T, 7.35, 7.95)), pw = tight ? 440 : 692, pfit = Math.min(1, (VW - 100) / pw);
+  els.plans.style.transform = `translate(${fx(250, pw * pfit, 20) - pOut * 40}px, ${250 + pOut * 60 + (1 - pfit) * 120}px) scale(${pfit * (1 - pOut * .45)})`;
+  [6.15, 6.35, 6.75].forEach((t0, i) => {
+    const k = easeOut(lin(T, t0, t0 + .3)), sc = [.78, .89, 1][i];
+    show(cards[i], k * (1 - lin(T, 7.6, 7.95)), `perspective(1200px) rotateY(-16deg) translateY(${(1 - k) * 30}px) scale(${sc})`, (1 - k) * 12);
+  });
+  const live = T > 6.4 && T < 7.4;
+  els.plans.style.pointerEvents = live ? 'auto' : 'none';
+  if (!live) cards[2].classList.remove('lift');
+
+  // diapositivas sobre la vista aerea
+  const oIn = easeOut(lin(T, 7.7, 8.1)), autoSlide = lin(T, 8.85, 9.3);
+  if (T < 8.8) slideManual = null;
+  const goal = slideManual ?? autoSlide;
+  slideMix += (goal - slideMix) * (slideManual === null ? 1 : .12);
+  const sm = slideMix;
+  show(els.s1, oIn * (1 - sm), `translateY(-50%) scale(${1.25 - .25 * oIn})`, (1 - oIn) * 14 + sm * 10);
+  show(els.s2, oIn * sm, 'translateY(-50%)', (1 - sm) * 10);
+  els.s1.querySelector('a').style.pointerEvents = oIn * (1 - sm) > .5 ? 'auto' : 'none';
+  els.s2.querySelector('a').style.pointerEvents = oIn * sm > .5 ? 'auto' : 'none';
+  const ao = lin(T, 8.75, 9.0);
+  els.arrows.style.opacity = ao; els.arrows.style.visibility = ao < .01 ? 'hidden' : 'visible';
+  els.dots.style.opacity = oIn;
+  dotEls[0].classList.toggle('on', sm < .5); dotEls[1].classList.toggle('on', sm >= .5);
+}
+
+// ---------------- Scroll -> tiempo del recorrido ----------------
+let target = 0, p = 0, last = performance.now(), lastF = -1;
+const readScroll = () => { const m = document.documentElement.scrollHeight - innerHeight; target = m > 0 ? scrollY / m : 0; };
+addEventListener('scroll', readScroll, { passive: true });
+
+let W = null;
+if (initGL()) { W = buildWorld(); }
+layout(); readScroll(); p = target;
+
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  p = reduce.matches ? target : p + (target - p) * (1 - Math.exp(-dt * 7));
+  if (Math.abs(target - p) < 1e-5) p = target;
+  const T = p * 9.8;
+  beats(T);
+  if (R && W) {
+    const f = filmTime(T);
+    if (dirty || Math.abs(f - lastF) > 1e-4) {
+      placeCamera(f, W); R.render(world, cam); lastF = f; dirty = false;
+      if (!canvas.classList.contains('on')) {
+        canvas.classList.add('on');
+        canvas.addEventListener('transitionend', () => { $('#plate').style.display = 'none'; }, { once: true });
+      }
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
